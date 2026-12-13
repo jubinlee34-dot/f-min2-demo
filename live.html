@@ -2236,11 +2236,7 @@ async function studentJoin(){
       if(s.status==="setup") return { err:"아직 로비가 열리지 않았어요. 강사 안내를 기다려 주세요." };
       // 중도 입장: 게임 중이면 세션 avgAssets 에서 시작한다.
       // 규칙(players/create)이 허용하는 값과 정확히 같아야 한다. 다르면 403.
-      // avgAssets 가 0(전원 자산 0 구간)이면 규칙이 0만 허용하므로 그대로 0을 보낸다.
-      // START_ASSETS 로 올려 보내면 403 이 되고 새로고침한 학생이 못 들어온다.
-      const startingAssets = s.status==="playing"
-        ? (typeof s.avgAssets === "number" ? s.avgAssets : START_ASSETS)
-        : START_ASSETS;
+      const startingAssets = (s.status==="playing" && s.avgAssets) ? s.avgAssets : START_ASSETS;
       const count = s.playerCount || 0;
       if(count >= MAX_PLAYERS) return { err:"정원(30명)이 가득 찼어요." };
       // 플레이어 문서 ID = 내 UID. 자동 ID 는 정원 카운트 우회를 허용하므로 규칙이 막는다.
